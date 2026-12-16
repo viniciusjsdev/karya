@@ -9,12 +9,12 @@
       "id": "n-a54ff182c7e8",
       "label": "Regras do repositório",
       "kind": "operation",
-      "summary": "Invariantes obrigatórios, limites entre Factories e ciclo de manutenção do mapa.",
+      "summary": "Regras do repositório, pontos de entrada para manutenção documental, limites entre Factories e revisão do mapa.",
       "path": "AGENTS.md",
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "5a0d5870cdf0951ee2c3df1e85d9636b8a631861fac32c88d8d1b11ae63aa467"
+      "fingerprint": "4a1d837f81259f3036e8dd5b8ad400a97d5fc42ece5be520c1af75ab3149423b"
     },
     {
       "id": "n-b33563055168",
@@ -69,7 +69,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "63b1b7f9db3e25f976f5cf211265fb9bf218753447e42cc57b23468118e0b485"
+      "fingerprint": "bf22f49df41b974edfab0780002181525809c57e683f4cfcb305ad27650df983"
     },
     {
       "id": "n-46b42b4229cd",
@@ -91,7 +91,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "8d54c0755b46ed2fb55da8da2acbcb1371e722705cfe45f01f835e603b59f245"
+      "fingerprint": "c651c7b7edcf283ee2a1fc4c6fd9e8679056266aa28008fd37c701d2b0f850a4"
     },
     {
       "id": "n-fbae041b02c4",
@@ -135,7 +135,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "f4c94958d0bda05ca4ea17834a99c7bc42eb3ff803eb8f49d0110e4505b05d38"
+      "fingerprint": "0cff0f379ead28db4708c612a82252f83786e20954bf0e4debc3ca66dc82af95"
     },
     {
       "id": "n-e980e1921077",
@@ -289,7 +289,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "b46e3243af126f29609f1f9e183d78ed94c7cfd60d26a0b8a765d8f5c24c266b"
+      "fingerprint": "08510228daa52a7a549e412b6a8c03ccf938f7289905eb905506ff932d69e512"
     },
     {
       "id": "n-a1d1128ffe5a",
@@ -311,7 +311,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "77c88e5dc566ac17409e183f0c5f5b830a82d35c14b6ef483a5b39d73c872838"
+      "fingerprint": "7149f21926b1e6a4d6cee5ef94ded69cd4aa9673db5612b0863c1a194e88ee02"
     },
     {
       "id": "n-bdcc6a2a85f6",
@@ -570,12 +570,12 @@
       "id": "n-214405677eb3",
       "label": "Project Harness Factory contract",
       "kind": "contract",
-      "summary": "An idea, empty or existing project, product, software system, research program, data/AI project, automation, infrastructure, commercial project, or other bounded project.",
+      "summary": "Contrato do Project Harness para navegação documental, manutenção de referências, Specs, execução, evidências e auditoria.",
       "path": "specs/project-harness-contract.md",
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "0215543f4a1defd7cf02449eb7d21fdd67d7833d09c340071abcbdeffcc3cea0"
+      "fingerprint": "c028fff6ee378096dfcd2bb2524b93525b7ccd1c5097df601b07332ced883cd8"
     },
     {
       "id": "n-68f9051d55c5",
@@ -872,7 +872,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "a3fc1ee86dd7f7fc88b3f9e6ac915fd33e5a699ba9159b0ba843ddb4352b7f1d"
+      "fingerprint": "752c1d68cec6f6830733cccece159c062af55e0c2a28be1dd7e03ac73fbe1ecc"
     },
     {
       "id": "n-d441e6aeb3e4",
@@ -1059,7 +1059,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "5949e8b70ace142fe7941599c2f5dd1ff95532a42de8a33c819c11491efe6f95"
+      "fingerprint": "dddbe3ee7b0e832fa0f1e0bf9b6f2cdc65b16229e0de0b80ad71b90407a000cc"
     },
     {
       "id": "n-6058adfb0944",
@@ -1092,7 +1092,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "1839235e9107f3baeea85a781142e9c6778d8a4357430c9b73c9809397694e01"
+      "fingerprint": "0b8e6032f2ad074da9baf5e38780000f4278631783795d39b7a1fe890747afad"
     },
     {
       "id": "n-f05178ad3f52",
@@ -1114,7 +1114,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "9d5e74c330e92441969b013d0a1c8f08bb650067b36d44c6fb92710adb30c9a9"
+      "fingerprint": "68e42b036b92615a9ec23d83103e5b473b19262f6384cd5c35a50a4f32e1f561"
     },
     {
       "id": "n-9fa2ccf4b917",
@@ -1142,23 +1142,23 @@
       "id": "n-41766bc70d47",
       "label": "Bootstrap de novos projetos",
       "kind": "code",
-      "summary": "Ferramenta determinística da capacidade project-harness-architect. Consulte o módulo para a fronteira de validação e efeitos.",
+      "summary": "Prepara o harness e a lista de manutenção documental do AGENTS.md a partir do plano aceito. Preserva os arquivos existentes e informa as rotas para integração.",
       "path": "skills/project-harness-architect/scripts/bootstrap_project_harness.py",
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "3c63bd8d051a3b807b54d1a01bba7f9ac596bd33a1f01d93adf455f9b506d5b2"
+      "fingerprint": "b1e86baa7f91a8c158da77affa8940014b0934dd5f846d735b83eb15efa091bc"
     },
     {
       "id": "n-92a96f7b21dc",
       "label": "CLI distribuída do mapa",
       "kind": "code",
-      "summary": "Ferramenta determinística da capacidade project-harness-architect. Consulte o módulo para a fronteira de validação e efeitos.",
+      "summary": "Gera os caminhos de navegação documental para bootstrap e migração. Mantém, consulta e renderiza o mapa JSON.",
       "path": "skills/project-harness-architect/scripts/project_map.py",
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "b522ae39b21ba8661eeda45cbb723c1596d2be4e90e4c4a71aaa5a720c37ce3c"
+      "fingerprint": "b417a51ad310f950da551efffaaad0386f3ef86a4257d94d69ee8b414e8f1937"
     },
     {
       "id": "n-89f693f4d10d",
@@ -1197,23 +1197,23 @@
       "id": "n-e206dd689160",
       "label": "Auditoria estrutural Harness",
       "kind": "code",
-      "summary": "Ferramenta determinística da capacidade project-harness-auditor. Consulte o módulo para a fronteira de validação e efeitos.",
+      "summary": "Audita caminhos de manutenção documental no AGENTS.md, índices Markdown, mapa JSON, contratos, skills e evidências. A leitura obrigatória por tarefa exige revisão semântica.",
       "path": "skills/project-harness-auditor/scripts/audit_project_harness.py",
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "32a7b80acbcb4ced5347971bd4ba4115183a6c7d2bedb3e31ed8c3765c4c9062"
+      "fingerprint": "eb7e6ebe7e83e20f9dfef0694e2a2f23778a65850c83ef19dcca29fd19e79cfc"
     },
     {
       "id": "n-9cf485ed91f2",
       "label": "CLI do mapa da própria Karya",
       "kind": "code",
-      "summary": "Ferramenta determinística da capacidade project-harness-architect. Consulte o módulo para a fronteira de validação e efeitos.",
+      "summary": "Cópia local da CLI de manutenção do mapa JSON, incluindo a lista de navegação documental na migração.",
       "path": "scripts/harness/project_map.py",
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "b522ae39b21ba8661eeda45cbb723c1596d2be4e90e4c4a71aaa5a720c37ce3c"
+      "fingerprint": "b417a51ad310f950da551efffaaad0386f3ef86a4257d94d69ee8b414e8f1937"
     },
     {
       "id": "n-2d3b7b5f366b",
@@ -1224,7 +1224,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "9d885f991296206c6969300f809b4cc0089eded6e4d02ae36797901b23ce52c9"
+      "fingerprint": "73292d4bda7de81b8f08c219a96fe8ab8d4f2bf6d0af315fba982dc7a9397403"
     },
     {
       "id": "n-cc1f4f8c3983",
@@ -1235,7 +1235,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "c8557268ff897f016b9cf9ec68374d2684405edadaafff671811b34eff86cc52"
+      "fingerprint": "2e1f1c3c3451f47fe89df95aba78c54a0a70132fab9ced9279d711b6e03139de"
     },
     {
       "id": "n-d12d109ca477",
@@ -1257,7 +1257,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "914e6007e2f6c6a0fe7427fed97265b522c979f7a6f1326230478bb315f2e172"
+      "fingerprint": "ea97458bd30a410ffe00ed1339c9d8da4ea73602fc8d81da7c44cae729b23ee8"
     },
     {
       "id": "n-afc0c37d7fc4",
@@ -1946,7 +1946,7 @@
       "from": "n-e206dd689160",
       "to": "n-89f693f4d10d",
       "type": "depends_on",
-      "rationale": "Auditor importa check_map e load_map do módulo da skill arquiteta."
+      "rationale": "Importa constantes, local_path, eligible, check_map e load_map para verificar entradas declaradas e o mapa."
     },
     {
       "from": "n-9cf485ed91f2",
@@ -2756,13 +2756,13 @@
       "from": "n-41766bc70d47",
       "to": "n-92a96f7b21dc",
       "type": "depends_on",
-      "rationale": "Importa initialize e install_kit diretamente de project_map.py."
+      "rationale": "Importa documentation_routes, ROUTES_MARKER, initialize e install_kit para preparar a lista e os arquivos do harness."
     },
     {
       "from": "n-41766bc70d47",
       "to": "n-89f693f4d10d",
       "type": "depends_on",
-      "rationale": "Importa MAP_PATH de _project_map.py."
+      "rationale": "Importa LEGACY_PATH e MAP_PATH para preservar a navegação Markdown ou preparar o mapa JSON."
     },
     {
       "from": "n-41766bc70d47",
@@ -2979,13 +2979,19 @@
       "to": "n-ca9be206d241",
       "type": "validates",
       "rationale": "Asserções executáveis verificam os comportamentos descritos no teste; não certificam completude semântica do grafo."
+    },
+    {
+      "from": "n-e206dd689160",
+      "to": "n-92a96f7b21dc",
+      "type": "depends_on",
+      "rationale": "O auditor importa ROUTES_MARKER de project_map.py para localizar a lista de manutenção documental no AGENTS.md."
     }
   ],
   "maintenance": {
-    "reviewed_at": "2026-09-24T00:54:22.014752+00:00",
-    "review_note": "Reviewed Karya opt-in Spec routing, its source documentation and installed-file parity. Existing map paths and relations remain accurate; pre-existing document-reading edits remain present and were inspected separately.",
-    "project_fingerprint": "b46e3243af126f29609f1f9e183d78ed94c7cfd60d26a0b8a765d8f5c24c266b",
-    "map_fingerprint": "ab85bbfabe49c15cfcf3cc809f9156151c403cb86511c14ce4301ecc5ce6736d"
+    "reviewed_at": "2026-12-16T23:59:04.256882+00:00",
+    "review_note": "Revisei o contrato, o AGENTS da Karya e o exemplo Markdown, o starter, o bootstrap, a migração e os testes. Atualizei as responsabilidades de manutenção documental e a dependência do auditor em ROUTES_MARKER. O kit local segue a CLI distribuída. O plano histórico e as demais rotas continuam válidos.",
+    "project_fingerprint": "08510228daa52a7a549e412b6a8c03ccf938f7289905eb905506ff932d69e512",
+    "map_fingerprint": "438c8eef1b72d0585ea3756ad8078cf35a141c94f29bff19b47c802ee8ec4e01"
   },
   "navigation": {
     "root": "n-cdb4ee2aea69",

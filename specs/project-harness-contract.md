@@ -8,7 +8,7 @@ An idea, empty or existing project, product, software system, research program, 
 
 - accepted historical harness plan and an operational navigation map at `.codex/references/project-map.json` for new projects, with standalone maintenance tools and optional offline HTML; preserve existing JSON and legacy Markdown maps, migrating legacy projects only explicitly;
 - domain-appropriate documentation additions only where missing;
-- accurate `AGENTS.md` routing and concise `.codex/` context;
+- accurate `AGENTS.md` routing with a project-specific documentation maintenance list and concise `.codex/` context;
 - project-local skills only for stable specialized recurring procedures;
 - optional human-readable `SPEC.md` and machine-readable `SPEC.execution.json` for a change with many steps or interactions, when the user chooses that route;
 - versioned runtime policy plus resolved historical runtime in each created manifest;
@@ -22,6 +22,8 @@ An idea, empty or existing project, product, software system, research program, 
 - independent audit findings.
 
 ## Invariants
+
+- For JSON and Markdown projects, the architect records actual entry points, indexes and related consumer paths in `AGENTS.md`. Creating, changing, moving or deleting documentation includes updating affected references and task-specific required reading in the same delivery. Keep the list current when routing changes. Preserve correct entries. The auditor checks local routes and independently traces a representative task to the authoritative source in each declared consumer checkout.
 
 - The navigation map points to authoritative sources; it does not replace them. It distinguishes planned artifacts, active Spec path patterns, and declared validations from existing files, selected Specs and execution evidence. Preview makes no writes; repeat bootstrap preserves the map. A mismatch between declared runtime policy and bootstrap destination must be reported.
 - A Spec is suggested for work with many steps or interactions across sessions and is created only when the user chooses that route. Bounded, sufficiently defined work can proceed directly without a Spec.

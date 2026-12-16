@@ -8,7 +8,13 @@ from pathlib import Path
 
 from audit_project_harness import audit_project_harness
 from test_runtime_router_v2 import _fixture, _run
-from _project_map import MAP_PATH, atomic_write, review_map
+from _project_map import LEGACY_PATH, MAP_PATH, atomic_write, review_map
+
+
+def _agents(*indexes: str) -> str:
+    return ("# Project rules\n\nUpdate affected routes with documentation changes.\n"
+            "<!-- karya-documentation-routes -->\n- `AGENTS.md`\n"
+            + "".join(f"- Index `{path}`\n" for path in indexes))
 
 
 def test_blocks_missing_agents_and_reports_unassessed_chat_knowledge(
@@ -28,11 +34,38 @@ def test_missing_adopted_json_cannot_fall_back_to_legacy_markdown(tmp_path: Path
     assert any(item["category"] == "navigation" and item["severity"] == "high" for item in report["findings"])
 
 
+def test_markdown_navigation_audit_requires_real_routes_and_never_repairs(tmp_path: Path) -> None:
+    root = tmp_path
+    (root / "docs").mkdir()
+    (root / "docs/start.md").write_text("[Guide](files.md)\n", encoding="utf-8")
+    (root / "docs/files.md").write_text("PDF storage and environment constraints.\n", encoding="utf-8")
+    (root / ".agents/skills").mkdir(parents=True)
+    agents = root / "AGENTS.md"
+    for body, expected in [
+        ("Read docs/start.md", "one documentation routes list"),
+        (_agents(), "existing index"),
+        (_agents("docs/moved.md"), "docs/moved.md"),
+        (_agents("docs/start.md"), ".agents/skills/"),
+        (_agents("docs/start.md") + "- `old-contracts/`\n", "old-contracts/"),
+        (_agents("docs/start.md") + "- `../consumer/`\n", "traversal"),
+        (_agents("docs/start.md", "docs/start.md"), "Duplicate"),
+    ]:
+        agents.write_text(body, encoding="utf-8")
+        report = audit_project_harness(root)
+        assert any(f["category"] == "navigation" and expected in f["message"] for f in report["findings"])
+        assert agents.read_text(encoding="utf-8") == body
+    agents.write_text(_agents("docs/start.md") + "- `.agents/skills/` — related skills\n", encoding="utf-8")
+    report = audit_project_harness(root)
+    assert not any(f["category"] == "navigation" for f in report["findings"])
+    assert any("clean-task" in item for item in report["unassessed"])
+    assert not (root / MAP_PATH).exists()
+
+
 def test_json_map_audit_detects_drift_even_with_legacy_map(tmp_path: Path) -> None:
     """New-map freshness is checked without refreshing or falling back to Markdown."""
     root = tmp_path
     (root / ".codex/references").mkdir(parents=True)
-    (root / "AGENTS.md").write_text(f"Consult {MAP_PATH}\n", encoding="utf-8")
+    (root / "AGENTS.md").write_text(_agents(MAP_PATH, LEGACY_PATH), encoding="utf-8")
     (root / "source.md").write_text("Approved source\n", encoding="utf-8")
     (root / ".codex/references/project-harness.md").write_text("Legacy map\n", encoding="utf-8")
     data = {"schema_version": "1.0", "project": {"name": "Audit", "objective": "Check map freshness"}, "nodes": [{"id": "source", "label": "Source", "kind": "reference", "summary": "Approved source", "path": "source.md", "target": "file", "status": "existing", "authority": "primary", "fingerprint": None}], "relations": [], "maintenance": {"reviewed_at": None, "review_note": "", "map_fingerprint": None, "project_fingerprint": None}}
@@ -165,7 +198,7 @@ def test_audit_does_not_treat_nested_example_project_as_root_spec(
         / "examples/project-harness/spec-023-sensor-export/project"
     )
     (tmp_path / ".codex/references").mkdir(parents=True)
-    (tmp_path / "AGENTS.md").write_text("# Root rules\n", encoding="utf-8")
+    (tmp_path / "AGENTS.md").write_text(_agents(LEGACY_PATH), encoding="utf-8")
     (tmp_path / ".codex/references/project-harness.md").write_text(
         "# Root harness\n", encoding="utf-8"
     )

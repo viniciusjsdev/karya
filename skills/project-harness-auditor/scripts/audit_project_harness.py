@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +25,50 @@ from _runtime_core import (
 )
 from _spec_core import validate_spec_pair, validate_structural_baseline
 from validate_project_skill import validate_project_skill
-from _project_map import MAP_PATH, check_map, load_map
+from _project_map import LEGACY_PATH, MAP_PATH, check_map, eligible, load_map, local_path
+from project_map import ROUTES_MARKER
+
+
+def documentation_route_errors(root: Path, agents: str) -> list[str]:
+    """Inspect the explicit AGENTS list once, without following links or scanning directories."""
+    if agents.count(ROUTES_MARKER) != 1:
+        return ["AGENTS.md must contain one documentation routes list."]
+    errors = []
+    paths, indexes = set(), set()
+    for line in agents.split(ROUTES_MARKER, 1)[1].strip().splitlines():
+        if not line.strip() or line.startswith("#"):
+            break
+        match = re.fullmatch(r"- (Index )?`([^`]+)`(?: .*)?", line.rstrip())
+        if not match:
+            errors.append(f"Invalid documentation route entry: {line}")
+            continue
+        index, path = match.groups()
+        if path in paths:
+            errors.append(f"Duplicate documentation route: {path}")
+        paths.add(path)
+        try:
+            target = local_path(root, path)
+            if target == root or (path != MAP_PATH and not eligible(path)):
+                raise ValueError("expected a bounded, non-sensitive route")
+            if path.endswith("/"):
+                if index or not target.is_dir():
+                    raise ValueError("expected an existing consumer directory")
+            elif not target.is_file():
+                raise ValueError("expected an existing file")
+            elif index and path != "AGENTS.md":
+                indexes.add(path)
+        except (ValueError, OSError) as error:
+            errors.append(f"Invalid documentation route {path}: {error}")
+    if "AGENTS.md" not in paths:
+        errors.append("Documentation routes must include AGENTS.md.")
+    if not indexes:
+        errors.append("Documentation routes require an existing index.")
+    for path in (MAP_PATH, LEGACY_PATH):
+        if (root / path).is_file() and path not in indexes:
+            errors.append(f"Missing index in documentation routes: {path}")
+    if (root / ".agents/skills").is_dir() and ".agents/skills/" not in paths:
+        errors.append("Missing local skill consumer route: .agents/skills/")
+    return errors
 
 
 def audit_project_harness(
@@ -54,8 +98,13 @@ def audit_project_harness(
             }
         )
 
-    if not (root / "AGENTS.md").exists():
+    agents = ""
+    if not (root / "AGENTS.md").is_file():
         add("high", "agents", "AGENTS.md is missing.", ["AGENTS.md"])
+    else:
+        agents = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
+        for error in documentation_route_errors(root, agents):
+            add("medium", "navigation", error, ["AGENTS.md"])
     if (root / MAP_PATH).exists():
         try:
             navigation = check_map(root, load_map(root))
@@ -63,19 +112,10 @@ def audit_project_harness(
                 add("high", "navigation", error, [MAP_PATH])
             for pending in navigation["pending"]:
                 add("medium", "navigation", pending, [MAP_PATH])
-            if (root / "AGENTS.md").is_file() and MAP_PATH not in (root / "AGENTS.md").read_text(encoding="utf-8-sig"):
-                add("medium", "navigation", "AGENTS.md does not point to the JSON navigation map.", ["AGENTS.md", MAP_PATH])
         except (ValueError, OSError, TypeError, KeyError) as error:
             add("high", "navigation", f"Invalid navigation map: {error}", [MAP_PATH])
-    elif (root / "AGENTS.md").is_file() and MAP_PATH in (root / "AGENTS.md").read_text(encoding="utf-8-sig"):
+    elif MAP_PATH in agents:
         add("high", "navigation", "JSON navigation map is missing despite AGENTS routing to it.", ["AGENTS.md", MAP_PATH])
-    elif not (root / ".codex/references/project-harness.md").exists():
-        add(
-            "medium",
-            "navigation",
-            "Project Harness navigation reference is missing.",
-            [".codex/references/project-harness.md"],
-        )
     project_policy = root / ".codex/references/runtime-policy.json"
     fallback_policy = SKILLS_ROOT / "project-spec-architect/assets/runtime-policy.json"
     if not project_policy.exists():
@@ -686,6 +726,7 @@ def audit_project_harness(
         "findings": findings,
         "summary": counts,
         "unassessed": [
+            "Route completeness, task-specific reading and source versions across consumer checkouts require a clean-task walkthrough.",
             "Semantic docs-to-reality drift requires domain inspection.",
             "Chat-only knowledge cannot be detected unless relevant chat evidence is supplied.",
             "Runtime cost and latency suitability require observed usage/evaluation data.",

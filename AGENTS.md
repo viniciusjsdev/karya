@@ -162,6 +162,21 @@ scripts/      optional
 assets/       optional
 ```
 
+## Documentation maintenance
+
+When adding, changing, moving or deleting documentation, update affected references and task-specific required reading in the routes below. Link to the authoritative source. Check changed links in each declared consumer checkout. Visit only relevant entries once, leave correct references untouched and keep this list current when routes change.
+
+<!-- karya-documentation-routes -->
+- `AGENTS.md`
+- Index `.codex/references/project-map.json`
+- Index `README.md`
+- Index `.codex/references/project-harness.md` — Project Harness Factory
+- Index `specs/skill-catalog.md` — skill responsibilities
+- Index `docs/factory-workflow-map.md` — Factory routing
+- `.codex/workflows/` — related workflows
+- `skills/` — related skills and their references
+- `specs/` — related contracts
+
 <!-- karya-project-map:start -->
 ## Project navigation map
 

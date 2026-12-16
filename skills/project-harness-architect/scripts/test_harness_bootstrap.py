@@ -36,6 +36,8 @@ def test_bootstrap_preserves_existing_files_and_is_idempotent(tmp_path: Path) ->
     run = subprocess.run(command, text=True, capture_output=True, check=False)
     assert run.returncode == 0, run.stdout + run.stderr
     assert (project / "AGENTS.md").read_text(encoding="utf-8") == "# Existing\n"
+    assert f"- Index `{MAP_PATH}`" in json.loads(run.stdout)["documentation_routes"]
+    assert any("AGENTS.md preserved" in note for note in json.loads(run.stdout)["warnings"])
     for path in (
         ".codex/references/runtime-policy.json", ".codex/schemas/project-spec-execution.schema.json",
         ".codex/schemas/project-spec-completion.schema.json", ".codex/schemas/project-spec-review.schema.json",
@@ -111,6 +113,10 @@ def test_bootstrap_generates_navigation_from_accepted_plan(tmp_path: Path) -> No
     assert not (project / "changes").exists()
     agents = (project / "AGENTS.md").read_text(encoding="utf-8")
     assert MAP_PATH in agents
+    assert agents.split("<!-- karya-documentation-routes -->\n")[1].splitlines() == [
+        "- `AGENTS.md`", f"- Index `{MAP_PATH}`"
+    ]
+    assert "task-specific required reading" in agents
     assert "Suggest a Spec when a change needs many steps or interactions" in agents
     assert "create one only if the user chooses that route" in agents
 
@@ -160,6 +166,44 @@ def test_runtime_path_mismatch_is_visible_without_materializing_alternate_policy
     assert "config/custom-policy.json" in navigation
     assert (project / ".codex/references/runtime-policy.json").is_file()
     assert not (project / "config/custom-policy.json").exists()
+
+
+def test_custom_markdown_routes_preserve_index_and_bound_consumers(tmp_path: Path) -> None:
+    root = tmp_path / "project"
+    (root / "manuals/contracts").mkdir(parents=True)
+    (root / ".agents/skills").mkdir(parents=True)
+    index = root / "manuals/start.md"
+    index.write_text("# Owner index\n", encoding="utf-8")
+    plan = _plan()
+    plan["documentation"]["path_mappings"] = [
+        {"generic_role": "navigation", "existing_path": "manuals/start.md"},
+        {"generic_role": "navigation_consumer", "existing_path": "manuals/contracts"},
+        {"generic_role": "navigation_consumer", "existing_path": ".agents/skills/"},
+    ]
+    _, preview = _run_bootstrap(tmp_path, plan, dry_run=True)
+    assert preview.returncode == 0 and not (root / "AGENTS.md").exists()
+    _, run = _run_bootstrap(tmp_path, plan)
+    assert run.returncode == 0, run.stderr
+    expected = ["- `AGENTS.md`", "- Index `manuals/start.md`",
+                "- `manuals/contracts/`", "- `.agents/skills/`"]
+    assert json.loads(preview.stdout)["documentation_routes"] == expected
+    agents = (root / "AGENTS.md").read_text(encoding="utf-8")
+    assert agents.split("<!-- karya-documentation-routes -->\n")[1].splitlines() == expected
+    assert MAP_PATH not in agents and not (root / MAP_PATH).exists()
+    assert not (root / ".codex/references/project-harness.md").exists()
+    assert index.read_text(encoding="utf-8") == "# Owner index\n"
+    _, repeat = _run_bootstrap(tmp_path, plan)
+    assert json.loads(repeat.stdout)["created"] == []
+    assert (root / "AGENTS.md").read_text(encoding="utf-8") == agents
+
+
+def test_missing_or_unsafe_route_blocks_before_writes(tmp_path: Path) -> None:
+    plan = _plan()
+    for path in ("missing.md", "../plan.json", "a\n- `fake.md`", ".env"):
+        plan["documentation"]["path_mappings"] = [{"generic_role": "navigation", "existing_path": path}]
+        root, run = _run_bootstrap(tmp_path, plan)
+        assert run.returncode == 1 and json.loads(run.stdout)["status"] == "blocked"
+        assert not root.exists()
 
 
 def test_navigation_preserves_command_content_and_handles_empty_sections() -> None:

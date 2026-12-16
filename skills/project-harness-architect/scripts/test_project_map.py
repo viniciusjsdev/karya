@@ -208,10 +208,31 @@ def test_migration_preserves_manual_sources_and_instructions(tmp_path: Path) -> 
     assert (root / LEGACY_PATH).read_bytes() == before[Path(LEGACY_PATH)]
     assert "Never change approved contracts." in (root / "AGENTS.md").read_text(encoding="utf-8")
     assert MAP_PATH in (root / "AGENTS.md").read_text(encoding="utf-8")
+    routes = (root / "AGENTS.md").read_text(encoding="utf-8").split("<!-- karya-documentation-routes -->")[1]
+    assert f"- Index `{MAP_PATH}`" in routes and f"- Index `{LEGACY_PATH}`" in routes
     assert any(n["path"] == LEGACY_PATH for n in load_map(root)["nodes"])
     after = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
     initialize(root, _plan(), migrate=True)
     assert after == {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_migration_extends_a_custom_markdown_list_only_once(tmp_path: Path) -> None:
+    root = tmp_path / "project"
+    (root / "docs").mkdir(parents=True)
+    (root / "docs/start.md").write_text("# Index\n", encoding="utf-8")
+    plan = _plan()
+    plan["documentation"]["path_mappings"] = [{"generic_role": "navigation", "existing_path": "docs/start.md"}]
+    _, run = _run_bootstrap(tmp_path, plan)
+    assert run.returncode == 0 and not (root / MAP_PATH).exists()
+    initialize(root, plan, migrate=True)
+    agents = root / "AGENTS.md"
+    text = agents.read_text(encoding="utf-8")
+    assert text.count("<!-- karya-documentation-routes -->") == 1
+    assert text.count(f"- Index `{MAP_PATH}`") == 1 and "- Index `docs/start.md`" in text
+    annotated = text.replace(f"- Index `{MAP_PATH}`", f"- Index `{MAP_PATH}` — current")
+    agents.write_text(annotated, encoding="utf-8")
+    assert not initialize(root, plan, migrate=True)["agents_updated"]
+    assert agents.read_text(encoding="utf-8") == annotated
 
 
 def test_migration_does_not_misattribute_new_declarations_to_old_archive(tmp_path: Path) -> None:

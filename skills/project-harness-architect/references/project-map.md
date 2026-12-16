@@ -43,7 +43,7 @@ In conventional directories containing both `SPEC.md` and `SPEC.execution.json`,
 
 ## Existing projects
 
-Repeated bootstrap preserves existing JSON maps and tool files. A project with only `project-harness.md` stays in legacy mode; its Markdown is not overwritten. When migration is in scope:
+Repeated bootstrap preserves existing JSON maps and tool files. A project with only `project-harness.md` or another existing index explicitly mapped as `navigation` stays in Markdown mode. Reconcile the [AGENTS maintenance list](knowledge-taxonomy.md#documentation-maintenance) in either mode. When migration is in scope:
 
 ```bash
 python scripts/project_map.py migrate --project-root <root> --plan <accepted-plan.json> --dry-run

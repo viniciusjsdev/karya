@@ -7,3 +7,12 @@
 - Return `needs_design` for a consequential absent decision.
 - Keep `.harness/runtime/` temporary and outside `.codex/`; resume the recorded implementation thread after design resolution.
 - Do not use subagents as the normal specialization path.
+
+## Documentation maintenance
+
+When adding, changing, moving or deleting documentation, update affected references and required reading for the task. Check changed links once, preserve correct entries and keep this list current when routes change.
+
+<!-- karya-documentation-routes -->
+- `AGENTS.md`
+- Index `.codex/references/project-harness.md`
+- `.agents/skills/` — normalization procedures

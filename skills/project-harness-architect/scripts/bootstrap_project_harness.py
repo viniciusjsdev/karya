@@ -9,11 +9,10 @@ import shutil
 from pathlib import Path
 
 from _harness_plan_core import load_plan, validate_harness_plan
-from _project_map import MAP_PATH
-from project_map import initialize, install_kit
+from _project_map import LEGACY_PATH, MAP_PATH
+from project_map import ROUTES_MARKER, documentation_routes, initialize, install_kit
 
 
-NAVIGATION_PATH = ".codex/references/project-harness.md"
 RUNTIME_POLICY_PATH = ".codex/references/runtime-policy.json"
 
 
@@ -110,7 +109,12 @@ def main() -> int:
     if errors:
         print(json.dumps({"status": "blocked", "errors": errors}, indent=2))
         return 1
-    legacy_mode = (project_root / NAVIGATION_PATH).is_file() and not (project_root / MAP_PATH).exists()
+    try:
+        indexes, routes = documentation_routes(project_root, plan)
+    except (ValueError, OSError) as error:
+        print(json.dumps({"status": "blocked", "errors": [str(error)]}, indent=2))
+        return 1
+    legacy_mode = MAP_PATH not in indexes
     for required in (starter_root, spec_assets):
         if not required.exists():
             raise FileNotFoundError(f"Required sibling Factory resource not found: {required}")
@@ -140,13 +144,17 @@ def main() -> int:
 
     for source in sorted(starter_root.rglob("*")):
         # Generate plan-specific navigation instead of copying the generic starter.
-        if source.is_file() and source.relative_to(starter_root).as_posix() != NAVIGATION_PATH:
+        if source.is_file() and source.relative_to(starter_root).as_posix() != LEGACY_PATH:
             content = None
-            if legacy_mode and source.relative_to(starter_root).as_posix() == "AGENTS.md":
-                lines = source.read_text(encoding="utf-8").splitlines()
-                lines = [line for line in lines if MAP_PATH not in line and "project_map.py" not in line]
-                lines.insert(3, f"- Use `{NAVIGATION_PATH}` to locate original sources, decisions, workflows, Specs and validation. Review affected sources and navigation with every change.")
-                content = "\n".join(lines) + "\n"
+            if source.relative_to(starter_root).as_posix() == "AGENTS.md":
+                guidance = source.read_text(encoding="utf-8")
+                defaults = f"{ROUTES_MARKER}\n- `AGENTS.md`\n- Index `{MAP_PATH}`"
+                guidance = guidance.replace(defaults, ROUTES_MARKER)
+                if legacy_mode:
+                    lines = [line for line in guidance.splitlines() if MAP_PATH not in line and "project_map.py" not in line]
+                    lines.insert(3, f"- Use `{indexes[0]}` to locate original sources, decisions, workflows, Specs and validation. Review affected sources and navigation with every change.")
+                    guidance = "\n".join(lines) + "\n"
+                content = guidance.replace(ROUTES_MARKER, ROUTES_MARKER + "\n" + "\n".join(routes))
             copy_missing(source, project_root / source.relative_to(starter_root), content)
     for source_name, target_relative in (
         ("runtime-policy.json", RUNTIME_POLICY_PATH),
@@ -160,7 +168,7 @@ def main() -> int:
     copy_missing(plan_path, project_root / ".codex/decisions/project-harness-bootstrap.json")
 
     if legacy_mode:
-        preserved.append(NAVIGATION_PATH)
+        preserved.extend(indexes)
         kit = install_kit(project_root, dry_run=args.dry_run)
     else:
         kit = initialize(project_root, plan, dry_run=args.dry_run)
@@ -170,6 +178,8 @@ def main() -> int:
     preserved = [path for path in dict.fromkeys(preserved) if path not in created]
 
     warnings: list[str] = []
+    if "AGENTS.md" in preserved:
+        warnings.append("AGENTS.md preserved. Reconcile its documentation maintenance rule and routes with current project sources before completion.")
     if legacy_mode:
         warnings.append("Legacy Markdown navigation preserved. Use project_map.py migrate with an accepted plan to adopt JSON explicitly.")
     else:
@@ -179,7 +189,7 @@ def main() -> int:
     gitignore = project_root / ".gitignore"
     if gitignore.exists() and ".harness/runtime/" not in gitignore.read_text(encoding="utf-8-sig").splitlines():
         warnings.append("Existing .gitignore was preserved; add .harness/runtime/ after review.")
-    print(json.dumps({"status": "preview" if args.dry_run else "initialized", "project_root": str(project_root), "created": created, "preserved": preserved, "warnings": warnings}, indent=2))
+    print(json.dumps({"status": "preview" if args.dry_run else "initialized", "project_root": str(project_root), "created": created, "preserved": preserved, "documentation_routes": routes, "warnings": warnings}, indent=2))
     return 0
 
 

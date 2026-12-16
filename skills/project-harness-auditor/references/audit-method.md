@@ -35,3 +35,13 @@ If JSON navigation exists, the deterministic audit validates its structure, loca
 - Which Skill duplicates truth, attracts unrelated work, or exists for a temporary task?
 
 When chat history is not supplied, report chat-only knowledge detection as unassessed.
+
+## Documentation routes
+
+The CLI checks the single `<!-- karya-documentation-routes -->` list in `AGENTS.md`, its local targets, index entries and conventional map and skill paths. It never follows links recursively or changes files. A structural pass leaves the following checks to the auditor.
+
+1. Compare the actual change and current entry points with the list and maintenance rule. Include custom Markdown indexes, skills, contracts and the consumer checkouts named in the relevant instructions. Flag omitted routes even when all listed files exist.
+2. Start with a representative task and `AGENTS.md` alone, without supplying the answer path. Follow only relevant entries once. Require a discoverable authoritative document, explicit reading conditions for affected tasks, applicable restrictions and the source revision selected for each checkout. Open changed links and anchors there. Check moves and deletions for stale routes. A link in a general index alone cannot establish mandatory reading.
+3. Record the task, path taken and observed result. Missing conditions, broken links, contradictory versions or stale instructions require correction. Report inaccessible checkouts as unassessed and withhold approval for affected coverage. Leave unrelated and already correct routes alone.
+
+For example, start with “Develop a skill to test PDF re-extraction on the production VM.” The entry path must require the file and environment guide for skill development, identify the owning repository and expose production constraints. A guide present only in the general index, or missing in one declared checkout, fails this exercise. Do not run a production test.

@@ -14,3 +14,11 @@
 - Keep temporary thread IDs, runs, usage, and completion staging under `.harness/runtime/`, outside durable `.codex/` context and project truth.
 - Use sequential writes in one working tree unless isolation, ownership, merge, and conflict rules are explicit.
 - Preserve unrelated changes and report validation limitations honestly.
+
+## Documentation maintenance
+
+When adding, changing, moving or deleting documentation, update affected references and task-specific required reading in the routes below. Link to the authoritative source. Check changed links in each declared consumer checkout. Visit relevant routes once, leave correct references untouched and keep this list current when routes change.
+
+<!-- karya-documentation-routes -->
+- `AGENTS.md`
+- Index `.codex/references/project-map.json`

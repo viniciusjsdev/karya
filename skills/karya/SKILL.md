@@ -25,6 +25,8 @@ Karya is not a fifth Factory and does not replace specialist contracts.
 
 ## Document context
 
+For documentation changes, follow the project's `AGENTS.md` maintenance list. Update affected entry points, indexes, task-specific reading instructions, skills and contracts in the same delivery. Check links from each declared consumer checkout. Preserve correct routes and refresh the list only when routing changes. This also applies to direct work without invoking a Factory.
+
 Use the available search, reading, and format-specific tools for supplied documents. Start with the question, source map, and authoritative files; inspect relevant sections and expand to definitions, exceptions, tables, or figures needed to interpret them. Search hits select what to read; they are not evidence that the surrounding document was checked. Complete any reading required by the active contract.
 
 Keep material conclusions traceable to a source path or URL and a section, page, table, or sheet/range when available. Preserve headings, units, captions, and footnotes; distinguish extracted content from model interpretation and report unreadable or unchecked material that affects the result.

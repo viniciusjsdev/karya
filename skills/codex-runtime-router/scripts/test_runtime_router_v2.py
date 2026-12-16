@@ -80,7 +80,11 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
     (root / ".gitignore").write_text(
         ".harness/runtime/\n**/__pycache__/\n*.pyc\n", encoding="utf-8"
     )
-    (root / "AGENTS.md").write_text("# Project rules\n", encoding="utf-8")
+    (root / "AGENTS.md").write_text(
+        "# Project rules\n\nUpdate affected routes with documentation changes.\n"
+        "<!-- karya-documentation-routes -->\n- `AGENTS.md`\n"
+        "- Index `.codex/references/project-harness.md`\n", encoding="utf-8"
+    )
     (root / "src/value.py").write_text("VALUE = 1\n", encoding="utf-8")
     (root / "tests/test_value.py").write_text(
         "def test_value():\n    assert True\n", encoding="utf-8"

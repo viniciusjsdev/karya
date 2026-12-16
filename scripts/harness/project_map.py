@@ -7,10 +7,11 @@ import shutil
 from pathlib import Path
 
 from _harness_plan_core import load_plan, validate_harness_plan
-from _project_map import HTML_PATH, LEGACY_PATH, MAP_PATH, TOOL_PATH, atomic_write, check_map, load_map, local_path, map_from_plan, render_html, resource, review_map
+from _project_map import HTML_PATH, LEGACY_PATH, MAP_PATH, TOOL_PATH, atomic_write, check_map, eligible, load_map, local_path, map_from_plan, render_html, resource, review_map
 
 MANAGED_START = "<!-- karya-project-map:start -->"
 MANAGED_END = "<!-- karya-project-map:end -->"
+ROUTES_MARKER = "<!-- karya-documentation-routes -->"
 GUIDANCE = f"""{MANAGED_START}
 ## Project navigation map
 
@@ -20,6 +21,39 @@ Before completion, inspect changed code and docs, update affected sources, paths
 Use `query --project-root . --text "topic"` for bounded navigation. When the user wants to see the map, run `render --project-root .` and show `.harness/views/project-map.html`; regenerate after changes. HTML is a read-only snapshot, not an editor or source of truth.
 {MANAGED_END}
 """
+
+
+def documentation_routes(root: Path, plan: dict, *, migrate: bool = False) -> tuple[list[str], list[str]]:
+    """Seed only existing routing points, without scanning the project or reading consumers."""
+    indexes, consumers = [], []
+    if local_path(root, LEGACY_PATH).is_file():
+        indexes.append(LEGACY_PATH)
+    for item in plan["documentation"]["path_mappings"]:
+        role = item["generic_role"]
+        if role not in ("navigation", "navigation_consumer"):
+            continue
+        path = item["existing_path"]
+        if (not isinstance(path, str) or not path or not path.isprintable()
+                or "`" in path or not eligible(path)):
+            raise ValueError(f"Invalid documentation route: {path!r}")
+        target = local_path(root, path)
+        if target == root or target == root / "AGENTS.md" or target.relative_to(root).as_posix() != path.removesuffix("/"):
+            raise ValueError(f"Expected a canonical project-relative route: {path}")
+        if role == "navigation_consumer" and target.is_dir() and target != root:
+            consumers.append(path.rstrip("/") + "/")
+        elif target.is_file() and not path.endswith("/"):
+            (indexes if role == "navigation" else consumers).append(path)
+        else:
+            raise ValueError(f"Missing or invalid {role} route: {path}")
+    if local_path(root, ".agents/skills").is_dir():
+        consumers.append(".agents/skills/")
+    indexes = list(dict.fromkeys(indexes))
+    if not indexes or (root / MAP_PATH).exists() or migrate:
+        indexes.insert(0, MAP_PATH)
+    routes = ["- `AGENTS.md`"]
+    routes.extend(f"- Index `{path}`" for path in indexes)
+    routes.extend(f"- `{path}`" for path in dict.fromkeys(consumers) if path not in indexes)
+    return indexes, routes
 
 
 def install_kit(root: Path, *, dry_run: bool = False) -> dict:
@@ -67,6 +101,22 @@ def initialize(root: Path, plan: dict, *, dry_run: bool = False, migrate: bool =
             updated = before + GUIDANCE.rstrip() + after
         else:
             updated = existing.rstrip() + "\n\n" + GUIDANCE
+        # Keep the project-owned list outside the replaceable map instructions.
+        if ROUTES_MARKER not in updated:
+            _, routes = documentation_routes(root, plan, migrate=True)
+            updated += (
+                "\n## Documentation maintenance\n\n"
+                "When adding, changing, moving or deleting documentation, update affected references "
+                "and task-specific required reading once. Check changed links in each declared checkout. "
+                "Keep correct references and maintain this list when routes change.\n\n"
+                f"{ROUTES_MARKER}\n" + "\n".join(routes) + "\n"
+            )
+        else:
+            if updated.count(ROUTES_MARKER) != 1:
+                raise ValueError("Multiple documentation route lists in AGENTS.md. Reconcile before migration.")
+            entries = updated.split(ROUTES_MARKER, 1)[1].lstrip().split("\n\n", 1)[0]
+            if not any(line.startswith(f"- Index `{MAP_PATH}`") for line in entries.splitlines()):
+                updated = updated.replace(ROUTES_MARKER, f"{ROUTES_MARKER}\n- Index `{MAP_PATH}`", 1)
     target = local_path(root, MAP_PATH)
     if target.exists() and not target.is_file():
         raise ValueError("Existing navigation map is not a file")
@@ -86,7 +136,7 @@ def initialize(root: Path, plan: dict, *, dry_run: bool = False, migrate: bool =
         result["agents_updated"] = existing != updated
         if existing != updated and not dry_run:
             atomic_write(agents, updated)
-    result.update({"status": "preview" if dry_run else "initialized", "map": MAP_PATH, "next": "Reconcile planned/existing targets and relations, then run review with a source-based note and check."})
+    result.update({"status": "preview" if dry_run else "initialized", "map": MAP_PATH, "next": "Reconcile the AGENTS.md documentation routes (including the JSON index), planned/existing targets and relations, then run review with a source-based note and check."})
     return result
 
 
