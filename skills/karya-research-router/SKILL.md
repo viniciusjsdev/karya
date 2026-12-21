@@ -49,7 +49,7 @@ Use `node scripts/route-research.mjs <request.json>` for deterministic routing. 
 
 ### 5. Persist the run and execute bounded retrieval
 
-Read [research-runs.md](references/research-runs.md). In the authorized consumer project, start or resume one run per research round before searching. Record each query, source disposition, and retrieval failure as they occur. On follow-up, read the preceding decision, recheck date-sensitive claims, and explain what changed or remains unknown.
+Read [research-runs.md](references/research-runs.md). In the authorized consumer project, start or resume one run per research round before searching. Log each actual lookup before retrieval; log each source disposition and failure with its observation time, then explicitly close the query and report coverage. Record decision-driving calculations with sourced inputs or explicit assumptions. On follow-up, read the preceding decision, recheck date-sensitive claims, and explain what changed or remains unknown.
 
 - Use the web search available to Codex for focused primary-source work.
 - Use `scripts/search-apple-apps.mjs` for Apple entity resolution when useful.
