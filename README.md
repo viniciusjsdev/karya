@@ -121,7 +121,7 @@ Turns an idea, PRD, or existing product context into explicit product contracts,
 
 ### Research Factory
 
-Defines research hypotheses, routes evidence collection by source and provider, and challenges the result before recommending the next experiment or decision. [Read the research workflow →](./docs/research-workflow.md)
+Defines research hypotheses, routes evidence collection by source and provider, and challenges the result before recommending the next experiment or decision. Project-owned runs preserve search and decision history for the next round. [Read the research workflow →](./docs/research-workflow.md)
 
 ### Marketing Factory
 

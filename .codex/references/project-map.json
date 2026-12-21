@@ -25,7 +25,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "630b86209f805aaa66f0c2e433dcf126c3458cc8f05abb4706c30266af65ff66"
+      "fingerprint": "e3ce9d60e114cf2e1668f0810d061b599ab554b3346467a9247468483e9c9409"
     },
     {
       "id": "n-98f25c14eed9",
@@ -47,7 +47,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "771801c05c7d894f95326384b06a4337d8b12f0f42f8e901f9acff493cbfc79c"
+      "fingerprint": "3e16bd21153b325d1814a6c93802c498166f2ceebb7a7b8bb13234ab356761c6"
     },
     {
       "id": "n-b6c5ad248937",
@@ -69,7 +69,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "bf22f49df41b974edfab0780002181525809c57e683f4cfcb305ad27650df983"
+      "fingerprint": "c19cfa950b7f1eb21d4bf42497e93b69b91ade670190bd9abd3c892431c04dc1"
     },
     {
       "id": "n-46b42b4229cd",
@@ -80,7 +80,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "1abba47652b752b5f23561ea8f81ad1a8c1cea273615e07d62dc5b3d28bbf202"
+      "fingerprint": "f7fc30181a723a6c2ade4583a306ba388a09b3d7549a25b170ad4306fc05f80d"
     },
     {
       "id": "n-7846086ae9fc",
@@ -91,7 +91,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "c651c7b7edcf283ee2a1fc4c6fd9e8679056266aa28008fd37c701d2b0f850a4"
+      "fingerprint": "7abcf2962f2d860ba1c314ad0fc7e3a90d0408bed9a12812698cd14b992bca5f"
     },
     {
       "id": "n-fbae041b02c4",
@@ -179,7 +179,7 @@
       "target": "file",
       "status": "existing",
       "authority": "supporting",
-      "fingerprint": "607891caa2e0cb8c01678d892c50542899f11c80302e16f7e5bb6c37123430b5"
+      "fingerprint": "6a12f6fc8a2b1d3b44e883c7ab501979e1375ce2dc1e3f09fb36e74324f1de12"
     },
     {
       "id": "n-cf1d3f68c1ff",
@@ -289,7 +289,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "08510228daa52a7a549e412b6a8c03ccf938f7289905eb905506ff932d69e512"
+      "fingerprint": "d52797a440c5cdbdd1b4fd24031104b7340d7a6f181ea4b8314bc37b99fd1850"
     },
     {
       "id": "n-a1d1128ffe5a",
@@ -300,7 +300,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "e2273f7039f2fad000d759aeda91c8e063ce89d6890396eb7d03cfe2ec36d2f2"
+      "fingerprint": "b70eca4c2a096bb3c1bfa5afe920a57f30e8ab9e329490681effe07040a1c832"
     },
     {
       "id": "n-b7bc26fc2492",
@@ -652,7 +652,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "5d4f10a92dcbbc2b65a864766b7db0a7b2bc5d7dd8cc67366af19a219abe8fc1"
+      "fingerprint": "8e6446988ae4991a66c3494948ed201caa0e88d3e8328accae9d251b1c9b7ec1"
     },
     {
       "id": "n-9ad68d4d71fa",
@@ -960,7 +960,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "0bebfa74bc67a59fb0faaf677ffa6731fbb419923d1d4b59fae203e8c6f61817"
+      "fingerprint": "2bd412d059d458a0f7b19222dd9b39fe309f61a649fcb8ccd8dfd1d628927eec"
     },
     {
       "id": "n-26f706f7b6b1",
@@ -2988,10 +2988,10 @@
     }
   ],
   "maintenance": {
-    "reviewed_at": "2026-12-16T23:59:04.256882+00:00",
-    "review_note": "Revisei o contrato, o AGENTS da Karya e o exemplo Markdown, o starter, o bootstrap, a migração e os testes. Atualizei as responsabilidades de manutenção documental e a dependência do auditor em ROUTES_MARKER. O kit local segue a CLI distribuída. O plano histórico e as demais rotas continuam válidos.",
-    "project_fingerprint": "08510228daa52a7a549e412b6a8c03ccf938f7289905eb905506ff932d69e512",
-    "map_fingerprint": "438c8eef1b72d0585ea3756ad8078cf35a141c94f29bff19b47c802ee8ec4e01"
+    "reviewed_at": "2026-12-21T04:20:47.266614+00:00",
+    "review_note": "Reconciled Research Factory workflow and research-router source fingerprints for project-owned run persistence, tracing and CLI tests; existing navigation relations still apply.",
+    "project_fingerprint": "d52797a440c5cdbdd1b4fd24031104b7340d7a6f181ea4b8314bc37b99fd1850",
+    "map_fingerprint": "66983657f3976cca7ed75074e4ee3297e2c2868d3eae35391f0995eab6ad1400"
   },
   "navigation": {
     "root": "n-cdb4ee2aea69",

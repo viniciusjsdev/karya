@@ -47,7 +47,9 @@ Run `node scripts/research-doctor.mjs` when external providers may be used. A mi
 
 Use `node scripts/route-research.mjs <request.json>` for deterministic routing. Review the plan before running live retrieval. The script does not call external providers.
 
-### 5. Execute bounded retrieval
+### 5. Persist the run and execute bounded retrieval
+
+Read [research-runs.md](references/research-runs.md). In the authorized consumer project, start or resume one run per research round before searching. Record each query, source disposition, and retrieval failure as they occur. On follow-up, read the preceding decision, recheck date-sensitive claims, and explain what changed or remains unknown.
 
 - Use the web search available to Codex for focused primary-source work.
 - Use `scripts/search-apple-apps.mjs` for Apple entity resolution when useful.
@@ -61,7 +63,7 @@ Every evidence item must contain claim, evidence class, original source, retriev
 
 ### 7. Handoff
 
-Return an evidence bundle and search-failure log to `$market-validation-harness`. Do not return a build recommendation as if routing itself validated the market.
+Return an evidence bundle and search-failure log to `$market-validation-harness`. If validation was approved, close the run with the validated decision and evidence. Otherwise leave it open for continuation. Report the recorded run ID or why it could not be persisted. Do not return a build recommendation as if routing itself validated the market.
 
 ## Cost Policy
 
