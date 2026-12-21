@@ -12,7 +12,7 @@ Create the commercial source of truth for launching or testing a product with re
 ## Invocation Boundary
 
 - Run only when the user explicitly asks for launch, positioning, go-to-market, acquisition, social-account preparation, or a commercial plan.
-- Do not require a market-research artifact. If one exists, consume it; if not, mark commercial assumptions and proceed at the requested confidence.
+- Do not require a Research Factory run for planning. Reuse applicable research or equivalent documented audience evidence. For a new or materially changed public brand, keep unsupported direction in draft until scoped evidence and human approval are available.
 - Do not modify product scope or block MVP construction.
 - Do not create accounts, publish content, contact people, authorize spending, or operate external platforms.
 
@@ -25,6 +25,8 @@ Capture product state, available proof, launch geography/language, budget, timel
 ### 2. Define audience and positioning
 
 Identify user, buyer, trigger, desired outcome, current alternative, objections, and proof. Write one primary positioning statement and separate claims that are proven from claims that remain hypotheses.
+
+Before setting or revising brand, follow [research-informed brand and communication](references/research-informed-brand.md). Link the approved brand reference/revision, audience evidence and open decisions from the launch contract. If a research gap blocks approval, propose a focused, explicitly optional Research handoff; never launch it implicitly. Reuse the approved reference for routine pieces.
 
 ### 3. Define the offer and conversion path
 

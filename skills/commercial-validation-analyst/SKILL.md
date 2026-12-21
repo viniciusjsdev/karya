@@ -20,7 +20,7 @@ Decide what the commercial evidence justifies after a launch or experiment. Reco
 
 ### 1. Reconstruct the experiment
 
-Record audience, channel, offer, creative/variant, CTA, destination, period, spend, primary metric, thresholds, guardrails, and planned sample/time. Separate planned, executed, and observed state.
+Record audience, channel, offer, creative/variant, CTA, destination, period, spend, primary metric, thresholds, guardrails, and planned sample/time. Separate planned, executed, and observed state. When the manifest records creative intent, keep objective, audience relationship and brand revision attached to the results; do not collapse discovery/consideration/tutorial into a single comparison or equate followers with users.
 
 ### 2. Verify execution
 
@@ -53,6 +53,8 @@ Choose exactly one:
 ### 7. Define the next experiment
 
 Change the smallest meaningful variable, retain a control or baseline where possible, and state primary metric, pass/fail threshold, guardrails, cost/time cap, and stop rule.
+
+For a material brand implication, produce a versioned change proposal with comparison, evidence and limitation; keep the current approved reference unchanged until reviewed. Request focused follow-up research when results are ambiguous, without invoking it automatically.
 
 ## Required Output
 

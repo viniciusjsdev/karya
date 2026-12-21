@@ -82,13 +82,21 @@ Required output: normalized evidence items, observed/estimated/derived status, o
 
 Optional next consumers: `product-brief-architect`, `commercial-launch-architect`, or a new research/experiment run. The market decision only recommends the handoff; it does not invoke it.
 
+## Audience evidence to brand (optional)
+
+Producer: an approved Research Factory run or equivalent documented audience study.
+
+Consumer: `commercial-launch-architect` for the project-owned brand and communication reference.
+
+Required input for an evidence-informed decision: audience scope/role, language, pains, alternatives, objections, trust/channel signals, source/evidence IDs, period, limitations, counterexamples and the distinction between observation, inference and hypothesis. Marketing must not initiate Research automatically. See the [brand workflow](../skills/commercial-launch-architect/references/research-informed-brand.md).
+
 ## Commercial architecture to creative production
 
 Producer: `commercial-launch-architect`
 
 Consumer: `marketing-creative-builder`
 
-Required output: approved audience, positioning, offer, channel/placement, product truth and proof, prohibited claims, CTA/destination, brand/language/accessibility constraints, experiment metadata, and approval owner.
+Required output: approved audience, positioning, offer, channel/placement, product truth and proof, prohibited claims, CTA/destination, brand/language/accessibility constraints, applicable approved brand reference and evidence, objective/audience relationship, experiment metadata, and approval owner.
 
 ## Account setup kit to human owner
 

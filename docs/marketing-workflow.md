@@ -16,6 +16,10 @@ Prepare a product for commercial contact, create its campaign assets, execute on
 5. Manus or the human returns an execution receipt; submission alone is not success.
 6. `commercial-validation-analyst` reconciles plan, execution, metrics, cost, and feedback, then returns `scale`, `iterate`, `pivot`, `pause`, or `stop`.
 
+## From evidence to brand to creative
+
+Use the [brand reference workflow](../skills/commercial-launch-architect/references/research-informed-brand.md) when defining or materially changing public identity. Keep the reference in the consumer project, linked to the product brief and audience evidence. Reuse applicable approved work; missing evidence makes the affected new design a draft, not an automatic Research run or a block on unrelated work. Use the [creative objective matrix](../skills/marketing-creative-builder/references/creative-objectives.md) to distinguish discovery, consideration and tutorial, and carry the objective, audience relationship, proof and metric into validation. Propose brand changes after learning; do not overwrite approved guidance automatically.
+
 ## Creating an Instagram or other app account
 
 Codex produces the complete setup package: handle options, display name, category, bio, link/UTM, profile visual brief, contact fields, professional settings, Meta connection checklist, security/recovery steps, and first content.

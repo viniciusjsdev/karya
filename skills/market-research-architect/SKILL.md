@@ -71,6 +71,8 @@ Define tasks by evidence class rather than by provider. Typical classes are:
 - pricing, distribution, and channel evidence;
 - direct validation experiments.
 
+When the approved decision concerns brand or communication, include user and buyer language in context, triggers, objections, current alternatives, trust cues, channel/context, and counterexamples. Distinguish observed language or behavior, analyst inference, and hypotheses. Record audience, geography/language, date, limitations and source IDs so Marketing can assess applicability; competitor aesthetics are references, not proof of audience preference. Do not start Marketing automatically.
+
 For each task, record preferred and fallback sources, freshness needs, inclusion/exclusion rules, required fields, and maximum effort or provider budget. Let `$karya-research-router` resolve the provider.
 
 ### 6. Define completion and failure

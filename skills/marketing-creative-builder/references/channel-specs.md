@@ -4,7 +4,7 @@ Platform specifications change. Confirm current official limits before final pro
 
 ## Short video
 
-Provide hook, duration target, scene/shot list, spoken script, on-screen text, proof moment, sound direction, caption, cover text, CTA, subtitles/transcript, and safe-zone notes.
+Start with the [objective and audience matrix](creative-objectives.md#creative-objective-audience-and-measurement); a discovery Reel and a product tutorial are not the same script. Provide hook, duration target, scene/shot list, spoken script, on-screen text, proof moment, sound direction, caption, cover text, CTA, subtitles/transcript, and safe-zone notes. Follow the capture/narration/editing and review guidance in the same reference.
 
 ## Carousel
 

@@ -27,6 +27,13 @@
 - Objections:
 - Proof:
 
+## Brand and communication
+
+- Project-owned brand reference, revision, and approval status:
+- Applicable audience/market evidence (run and evidence IDs or equivalent sources; scope/period):
+- Unresolved assumptions or optional research handoff (inactive):
+- Creative objectives and audience relationships in scope:
+
 ## Offer and conversion journey
 
 - Offer/price or test condition:

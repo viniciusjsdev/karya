@@ -19,6 +19,10 @@ Produce an auditable market decision from a bounded question and traceable evide
 
 The adaptation from the separate `research-harness` repository is recorded in `research-harness-adoption.md`; the method was reused without coupling this repository to that runtime.
 
+## Brand and communication handoff
+
+When brand, positioning or audience language is the approved research decision, hand off source-linked observations about the buyer/user, vocabulary in context, problems, alternatives, trust cues, objections and channel behavior. Include geography/language, period, coverage, caveats and counterevidence; separate observation, inference and hypotheses. An existing in-scope run or equivalent documented audience study is reusable. Marketing can consume it after explicit invocation; do not initiate a campaign or equate competitor choices with customer preferences. See the [brand workflow](../skills/commercial-launch-architect/references/research-informed-brand.md).
+
 ## App-market path
 
 For a concrete app idea, start from a seed app or explicit cohort definition. Analyze:

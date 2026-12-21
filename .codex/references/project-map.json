@@ -47,7 +47,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "3e16bd21153b325d1814a6c93802c498166f2ceebb7a7b8bb13234ab356761c6"
+      "fingerprint": "e1053432585b236cd1fcff78ea34f88dd82bf1324605386ddbb7580da95137bc"
     },
     {
       "id": "n-b6c5ad248937",
@@ -58,7 +58,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "b1e7c08a2e13def62a7ee1420019a260a323a21bc572d789ef32180c83926186"
+      "fingerprint": "09184f520aec3432f1691f5d25101470adde18e670d58085e067f17d2fdf9b8f"
     },
     {
       "id": "n-32c1cf49a2fe",
@@ -69,7 +69,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "4a5d77343c3b32558485a87bc84f518adb9a2bcf4c6447f788a10d5407d1ea00"
+      "fingerprint": "bcce512937476bd668a262b929b07a78c60bebc7f4d11a2e838723a244009574"
     },
     {
       "id": "n-46b42b4229cd",
@@ -80,7 +80,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "f7fc30181a723a6c2ade4583a306ba388a09b3d7549a25b170ad4306fc05f80d"
+      "fingerprint": "547b4554e18f9c3b1f1b3ef66b7de6ee610dbf537e7f6f085bc7ec4b91d0a853"
     },
     {
       "id": "n-7846086ae9fc",
@@ -91,7 +91,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "7abcf2962f2d860ba1c314ad0fc7e3a90d0408bed9a12812698cd14b992bca5f"
+      "fingerprint": "394d0b12be1c83fdca0a9cf7396c8ff9e6446f908a69dbc5aec7bb0fa0b51d3b"
     },
     {
       "id": "n-fbae041b02c4",
@@ -179,7 +179,7 @@
       "target": "file",
       "status": "existing",
       "authority": "supporting",
-      "fingerprint": "6a12f6fc8a2b1d3b44e883c7ab501979e1375ce2dc1e3f09fb36e74324f1de12"
+      "fingerprint": "58e60bee20593a3411255bd9e424a4353004b92366002e1ea1099300fd8e9517"
     },
     {
       "id": "n-cf1d3f68c1ff",
@@ -190,7 +190,7 @@
       "target": "file",
       "status": "existing",
       "authority": "supporting",
-      "fingerprint": "0637b680b1b87bf53eeba35f983316095719aeefa274c6ee1c0e3816b2623213"
+      "fingerprint": "5c39abd55f11f2c859e690bb54e2038d0582a13037a9aaa93425380b0ceaf047"
     },
     {
       "id": "n-ad47f38e78a7",
@@ -289,7 +289,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "0371c4a696dd4ee1e90ed6f13239b3cc97a3c346befaf98fbec8835d6bcb147e"
+      "fingerprint": "a1d9dff351f54c813036b097c4c08e242218d8fce4faef8f9aed53d229db0709"
     },
     {
       "id": "n-a1d1128ffe5a",
@@ -300,7 +300,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "b70eca4c2a096bb3c1bfa5afe920a57f30e8ab9e329490681effe07040a1c832"
+      "fingerprint": "9331608c6ffa46ea30416efd14eee129e3b87f2aaecd478c689be120512970ea"
     },
     {
       "id": "n-b7bc26fc2492",
@@ -465,7 +465,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "7bd9578c167878ea5680b6352e01699e46b05440e247a590307f7a625946be10"
+      "fingerprint": "f0d0d7a843ebe51f40c16438f444e417828cd37edc1bc4ddb77787ca59c43f81"
     },
     {
       "id": "n-fb6b156fbe76",
@@ -630,7 +630,7 @@
       "target": "file",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "e17fdc298e385fdc25fa4d95685a6e24a830ae0ccd3c57becf2cea4d9d043a70"
+      "fingerprint": "01614268895d4d0ad4d3bdc6045a47013c81beb9c005bc87c400b5b340ad1159"
     },
     {
       "id": "n-21a956f366ad",
@@ -949,7 +949,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "4db1a907a834efdc8891916884c2c7772ddca6314b2505e415aae34a0af36e44"
+      "fingerprint": "d2368a1d65434a4dae098f67cb52649f72dd6971a5bd61a96365422607ba1dfb"
     },
     {
       "id": "n-fa291f17e983",
@@ -1004,7 +1004,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "82200246c66f4c70c3d55cb06751cd9477e8c03bc854ca3d167b8bb4d1f4de8c"
+      "fingerprint": "26f496c2eb316ac7beccde2989dae18b554cc553a9775d9b41341830e874ca8d"
     },
     {
       "id": "n-5749bea184d8",
@@ -1015,7 +1015,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "ff3065c54f35108b1a48bac69c6f8ba7b780bbf345ffc5fd5c9c021736514efd"
+      "fingerprint": "eca9ee810ff4d432a1fde146abe1f0132c9032ec4b933d39daf38c350dd298ed"
     },
     {
       "id": "n-f714d13ac470",
@@ -1048,7 +1048,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "22ab95dbd90b14dd989f102964a5b57af02d6baf3b702646eb0c7a49e275d475"
+      "fingerprint": "51a30d963d424236423faaace11674a70a0e02872f095b7934d21ec463d8d839"
     },
     {
       "id": "n-bdc35b169ea3",
@@ -2985,13 +2985,31 @@
       "to": "n-92a96f7b21dc",
       "type": "depends_on",
       "rationale": "O auditor importa ROUTES_MARKER de project_map.py para localizar a lista de manutenção documental no AGENTS.md."
+    },
+    {
+      "from": "n-cf1d3f68c1ff",
+      "to": "n-7bf810db6273",
+      "type": "references",
+      "rationale": "Marketing reutiliza evidências de público adequadas à marca; convite de pesquisa é opcional e não dispara outra Factory."
+    },
+    {
+      "from": "n-5749bea184d8",
+      "to": "n-31afb375a840",
+      "type": "references",
+      "rationale": "A produção criativa consulta a referência aprovada de marca e aplica o objetivo da peça separadamente da relação do público."
+    },
+    {
+      "from": "n-0aee2c201db4",
+      "to": "n-5749bea184d8",
+      "type": "references",
+      "rationale": "A validação preserva objetivo, relação do público, revisão de marca e métricas por variante, sem sobrescrever a marca."
     }
   ],
   "maintenance": {
-    "reviewed_at": "2026-12-21T04:42:22.884364+00:00",
-    "review_note": "Reconciled router instructions, trace lifecycle, calculation helpers, and CLI tests; existing node relationships stay valid.",
-    "project_fingerprint": "0371c4a696dd4ee1e90ed6f13239b3cc97a3c346befaf98fbec8835d6bcb147e",
-    "map_fingerprint": "f1ef06fd2a6102339220c4969425675651b439e8664a0db03f6f103c5818edb8"
+    "reviewed_at": "2026-12-21T19:49:33.289191+00:00",
+    "review_note": "Reconciled approved brand/creative contract changes with Research, Launch, Creative, and Validation. Added explicit reference edges only; new skill references and templates are covered by their mapped skill directories, without new factory nodes.",
+    "project_fingerprint": "a1d9dff351f54c813036b097c4c08e242218d8fce4faef8f9aed53d229db0709",
+    "map_fingerprint": "2c3a0ee0263e528c9f562aaf639551211ba05cb1a2c23c0f827d8b8901a96bc2"
   },
   "navigation": {
     "root": "n-cdb4ee2aea69",

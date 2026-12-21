@@ -24,9 +24,11 @@ Confirm channel, placement, campaign/experiment ID, audience, awareness stage, p
 
 Read the approved brief and search supporting product/brand materials for the intended claims. Expand each relevant passage to its qualifications and inspect table headers, units, periods, captions, and footnotes before using numbers or visuals. Use the available reading tools; note unreadable or unchecked proof instead of inferring it from a summary. Preserve source locations in the claim/proof register for the quality check.
 
+Find and read the project-owned brand reference (for example, `docs/brand/brand-and-communication.md`) and check revision, approval and audience scope against the brief. Use its voice, identity assets and product-screen rules. If a relevant reference is missing or insufficient, flag the gap and draft only within known constraints; route decisions to the Launch Architect. Do not invent a new approved identity, initiate research, or mark affected work ready.
+
 ### 2. Create a message system
 
-Define the core promise, problem framing, proof, objection response, CTA, and 3-5 reusable message angles. Label unproven angles as hypotheses. Avoid fake urgency, fake scarcity, invented testimonials, and claims that exceed product evidence.
+Select the objective (discovery, consideration, tutorial, or justified other) independently of audience relationship. Follow the [creative objective and audience matrix](references/creative-objectives.md); follower status does not establish product use. Define the core promise, problem framing, proof, objection response, CTA, and reusable message angles. Label unproven angles as hypotheses. Avoid fake urgency, fake scarcity, invented testimonials, and claims that exceed product evidence.
 
 ### 3. Build channel-specific artifacts
 
@@ -48,7 +50,7 @@ Follow `references/experiment-variants.md`. Change one decision-driving dimensio
 
 ### 5. Add measurement metadata
 
-Record campaign, creative, variant, channel, placement, CTA, destination, UTM values, hypothesis, primary metric, and pass/fail rule. Keep link metadata out of visible copy when the channel handles it separately.
+Record campaign, creative, variant, channel, placement, CTA, destination, UTM values, hypothesis, brand revision, evidence references, audience relationship, objective, primary metric, denominator/attribution window, and pass/fail rule. For newly authored packs include `brand_context` and per-artifact `creative_intent`; legacy packs without them remain readable. Keep link metadata out of visible copy when the channel handles it separately.
 
 ### 6. QA and package
 

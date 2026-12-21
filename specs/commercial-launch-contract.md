@@ -10,6 +10,8 @@ Define an executable commercial launch for any product without assuming prior Re
 - commercial decision and objective;
 - product truth/proof and claim status;
 - audience, buyer, trigger, desired outcome, alternative, positioning, objections, and proof;
+- approved brand reference and research/evidence links when relevant; record gaps and draft-only constraints for a new/materially changed brand;
+- creative objectives, audience relationships and key conversion/activation measures;
 - offer, pricing/test condition, CTA, destination, conversion and activation events;
 - selected/excluded channels and rationale;
 - account setup kit for each channel;

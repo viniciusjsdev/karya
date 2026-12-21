@@ -62,11 +62,11 @@ Applies adversarial methodology, devil/angel, arbitration, evidence audit, and e
 
 ### commercial-launch-architect
 
-Creates positioning, offer, channels, account setup kits, campaign phases, KPIs, attribution, experiments, and human gates for any existing product.
+Creates positioning, offer, channels, account setup kits, campaign phases, KPIs, attribution, experiments, and human gates. Links applicable audience evidence to a project-owned brand and communication reference.
 
 ### marketing-creative-builder
 
-Creates channel-ready copy, creative/video briefs and assets, variants, accessibility fields, UTM metadata, and a production manifest. It never publishes.
+Creates evidence-linked channel-ready copy, video briefs and assets, variants, accessibility fields, UTM metadata, and a production manifest. Distinguishes discovery, consideration and tutorials without assuming followers are users. It never publishes.
 
 ### karya-commercial-router
 
