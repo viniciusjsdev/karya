@@ -69,7 +69,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "c19cfa950b7f1eb21d4bf42497e93b69b91ade670190bd9abd3c892431c04dc1"
+      "fingerprint": "4a5d77343c3b32558485a87bc84f518adb9a2bcf4c6447f788a10d5407d1ea00"
     },
     {
       "id": "n-46b42b4229cd",
@@ -289,7 +289,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "d52797a440c5cdbdd1b4fd24031104b7340d7a6f181ea4b8314bc37b99fd1850"
+      "fingerprint": "0371c4a696dd4ee1e90ed6f13239b3cc97a3c346befaf98fbec8835d6bcb147e"
     },
     {
       "id": "n-a1d1128ffe5a",
@@ -960,7 +960,7 @@
       "target": "directory",
       "status": "existing",
       "authority": "primary",
-      "fingerprint": "2bd412d059d458a0f7b19222dd9b39fe309f61a649fcb8ccd8dfd1d628927eec"
+      "fingerprint": "ad83470bdca1e7b7e3a843bdbabcae4a3ac38d81a4fb8e80adfe7b1845726d90"
     },
     {
       "id": "n-26f706f7b6b1",
@@ -2988,10 +2988,10 @@
     }
   ],
   "maintenance": {
-    "reviewed_at": "2026-12-21T04:20:47.266614+00:00",
-    "review_note": "Reconciled Research Factory workflow and research-router source fingerprints for project-owned run persistence, tracing and CLI tests; existing navigation relations still apply.",
-    "project_fingerprint": "d52797a440c5cdbdd1b4fd24031104b7340d7a6f181ea4b8314bc37b99fd1850",
-    "map_fingerprint": "66983657f3976cca7ed75074e4ee3297e2c2868d3eae35391f0995eab6ad1400"
+    "reviewed_at": "2026-12-21T04:42:22.884364+00:00",
+    "review_note": "Reconciled router instructions, trace lifecycle, calculation helpers, and CLI tests; existing node relationships stay valid.",
+    "project_fingerprint": "0371c4a696dd4ee1e90ed6f13239b3cc97a3c346befaf98fbec8835d6bcb147e",
+    "map_fingerprint": "f1ef06fd2a6102339220c4969425675651b439e8664a0db03f6f103c5818edb8"
   },
   "navigation": {
     "root": "n-cdb4ee2aea69",

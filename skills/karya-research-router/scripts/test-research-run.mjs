@@ -48,16 +48,20 @@ try {
   const input = { task_id: "TASK-001", provider: "codex" };
   const q = run("record", first, [fixture("event.json", { ...input, kind: "query", query: "official data" })]);
   assert.equal(q.event_id, "EV-0001");
-  const s = { ...input, kind: "source", query_id: q.event_id, disposition: "used", reason: "First-party", url: external };
+  const s = { ...input, kind: "source", query_id: q.event_id, observed_at: new Date().toISOString(),
+    disposition: "used", reason: "First-party", url: external };
+  run("record", first, [fixture("event.json", { ...s, observed_at: undefined })], /observed_at/);
+  run("record", first, [fixture("event.json", { ...s, observed_at: "2026-01-01T00:00:00Z" })], /observed_at/);
   run("record", first, [fixture("event.json", { ...s, query_id: "EV-9999" })], /earlier query/);
   run("record", first, [fixture("event.json", { ...s, url: external + "?access_token=never-store" })], /without credentials/);
   assert.equal(run("record", first, [fixture("event.json", s)]).event_id, "EV-0002");
   run("record", first, [fixture("event.json", { ...s, disposition: "excluded", reason: "Scope mismatch", url: external + "2" })]);
-  run("record", first, [fixture("event.json", { ...input, kind: "failure", query_id: q.event_id, reason: "No breakdown." })]);
+  run("record", first, [fixture("event.json", { ...input, kind: "failure", query_id: q.event_id,
+    observed_at: new Date().toISOString(), reason: "No breakdown." })]);
   assert.equal(run("resume", first).event_count, 4);
   const bundle = { schema_version: "1.0", research_id: "R1", generated_at: "2026-12-21T00:00:00Z", items: [{
     evidence_id: "S1", claim: "Source reports a volume.", evidence_class: "statistics", field_status: "observed", confidence: "high",
-    source: { name: "Example", url_or_id: external, retrieved_at: "2026-12-21T00:00:00Z" },
+    source: { name: "Example", url_or_id: external, retrieved_at: s.observed_at },
     retrieval: { mechanism: "codex", query_or_task_id: q.event_id },
   }], search_failures: [{ task_id: "TASK-001", reason: "No breakdown." }] };
   const decision = {
@@ -67,10 +71,35 @@ try {
   const evidence = fixture("evidence.json", bundle);
   assert.equal(run("save-evidence", first, [evidence]).evidence_count, 1);
   assert.equal(run("resume", first).evidence, `runs/${first}/evidence.json`);
-  run("finish", first, [evidence, fixture("decision.json", { ...decision, critical_evidence_ids: ["unknown"] })], /missing from/);
   run("finish", first, [fixture("wrong-evidence.json", { ...bundle, items: [{ ...bundle.items[0],
     retrieval: { mechanism: "codex", query_or_task_id: "EV-9999" } }] }), fixture("decision.json", decision)], /used source/);
-  assert.equal(run("finish", first, [evidence, fixture("decision.json", decision)]).status, "completed");
+  const recordedDecision = fixture("decision.json", decision);
+  run("finish", first, [evidence, recordedDecision], /Close pending queries/);
+  const end = { ...input, kind: "query_end", query_id: q.event_id, observed_at: new Date().toISOString(),
+    coverage: "complete", visible_result_count: 2, reason: "Both source URLs have dispositions." };
+  run("record", first, [fixture("event.json", { ...end, visible_result_count: 3 })], /every visible result/);
+  run("record", first, [fixture("event.json", end)]);
+  run("finish", first, [evidence, fixture("bad-decision.json", { ...decision, critical_evidence_ids: ["unknown"] })], /missing from/);
+  run("record", first, [fixture("event.json", s)], /already closed/);
+  const calc = { schema_version: "1.0", research_id: "R1", items: [{
+    calculation_id: "CALC-01", title: "Projected infra cost", decision_use: "Compare to the pilot budget.",
+    inputs: [{ id: "usd", value: 24, unit: "USD/month", evidence_id: "S1" },
+      { id: "fx", value: 6, unit: "BRL/USD", assumption: "Planning rate, not a quote." }],
+    steps: [{ id: "cost", op: "multiply", args: ["usd", "fx"], unit: "BRL/month" }], result_id: "cost", decimals: 2,
+  }] };
+  const missingEvidence = structuredClone(calc);
+  missingEvidence.items[0].inputs[0].evidence_id = "unknown";
+  run("save-calculations", first, [fixture("calculations.json", missingEvidence)], /existing evidence ID/);
+  const invalidFormula = structuredClone(calc);
+  invalidFormula.items[0].steps[0].op = "eval";
+  run("save-calculations", first, [fixture("calculations.json", invalidFormula)], /supported operation/);
+  const abc = structuredClone(bundle);
+  abc.items[0].source.retrieved_at = "2000-01-01T00:00:00Z";
+  run("save-evidence", first, [fixture("wrong-time.json", abc)], /observed_at as retrieved_at/);
+  assert.deepEqual(run("save-calculations", first, [fixture("calculations.json", calc)]).results,
+    [{ calculation_id: "CALC-01", value: 144, unit: "BRL/month" }]);
+  assert.equal(run("finish", first, [evidence, recordedDecision]).status, "completed");
+  assert.match(read("runs", first, "decision.md"), /144 BRL\/month/);
   run("record", first, [bogus], /cannot be changed/);
   run("finish", first, [evidence, bogus], /cannot be changed/);
   assert.match(read("index.md"), /What is the denominator\?/);
@@ -78,6 +107,13 @@ try {
   assert.doesNotMatch(read("runs", first, "search-log.jsonl"), /never-store/);
   assert.equal(run("begin", next, [plan, route("R2"), first]).previous_run_id, first);
   assert.equal(run("resume", next).previous.summary, decision.rationale);
+  const q2 = run("record", next, [fixture("event.json", { ...input, kind: "query", query: "bounded public query" })]);
+  const end2 = { ...input, kind: "query_end", query_id: q2.event_id, observed_at: new Date().toISOString(),
+    coverage: "failed", visible_result_count: null, reason: "Provider unavailable." };
+  run("record", next, [fixture("event.json", end2)], /needs a failure event/);
+  run("record", next, [fixture("event.json", { ...end2, kind: "failure" })]);
+  run("record", next, [fixture("event.json", end2)]);
+  assert.deepEqual(run("resume", next).pending_query_ids, []);
   assert.match(read("index.md"), /Most recent decision.*2026-12-21-01/);
   // A symlinked run target is never followed; Windows may disallow non-admin symlink creation.
   if (process.platform !== "win32") {
