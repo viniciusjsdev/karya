@@ -44,7 +44,7 @@ Creates the research decision frame, hypotheses, falsifiers, source/evidence tas
 
 ### karya-research-router
 
-Routes evidence tasks across Codex, AppStoreTracker/Apple, OpenAlex, optional Perplexity, and Manus. It preserves source lineage and does not validate the idea.
+Routes evidence tasks across Codex, AppStoreTracker/Apple, OpenAlex, optional Perplexity, and Manus. It preserves source lineage in [project-owned runs](../skills/karya-research-router/references/research-runs.md) and does not validate the idea.
 
 ### app-market-intelligence-analyst
 

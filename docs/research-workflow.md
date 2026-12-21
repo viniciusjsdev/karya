@@ -7,7 +7,7 @@ Produce an auditable market decision from a bounded question and traceable evide
 ## Sequence
 
 1. `market-research-architect` creates the decision frame, hypotheses, falsifiers, evidence tasks, depth, budget, and completion criteria.
-2. `karya-research-router` splits tasks by evidence class and selects the cheapest capable mechanism.
+2. `karya-research-router` splits tasks by evidence class and selects the cheapest capable mechanism. It starts or resumes a [project-owned research run](../skills/karya-research-router/references/research-runs.md) before retrieval.
 3. Specialized work runs only where needed:
    - Codex for focused web research, original-source reading, normalization, and synthesis;
    - `app-market-intelligence-analyst` for AppStoreTracker/Apple iOS analysis;
@@ -15,7 +15,7 @@ Produce an auditable market decision from a bounded question and traceable evide
    - optional Perplexity for broad open-web discovery;
    - `manus-platform-researcher` for read-only native platform search.
 4. Results are normalized into an evidence bundle with original-source lineage, retrieval mechanism, estimates, transformations, dependence groups, and failures.
-5. `market-validation-harness` applies the methodology/devil/angel/arbiter/auditor/experiment lenses and returns one explicit outcome.
+5. With explicit approval, `market-validation-harness` applies the methodology/devil/angel/arbiter/auditor/experiment lenses and returns one explicit outcome. Close the run with the decision and use its evidence and open questions as inputs to linked follow-ups.
 
 The adaptation from the separate `research-harness` repository is recorded in `research-harness-adoption.md`; the method was reused without coupling this repository to that runtime.
 
